@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farlight Salvage — a space exploration game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #04060f; }
+  #scene { display: block; width: 100vw; height: 100vh; }
+  .hud { position: fixed; font-family: "Segoe UI", system-ui, sans-serif; color: #dfe9ff;
+         text-shadow: 0 1px 2px #000; pointer-events: none; z-index: 5; }
+  #topbar { top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 18px;
+            padding: 10px 16px; background: linear-gradient(#04060fcc, #04060f00); }
+  #topbar .title { font-size: 20px; font-weight: 700; letter-spacing: 2px; color: #ffd479; }
+  #topbar .stat { font-size: 14px; }
+  #topbar .stat b { color: #8fd3ff; font-size: 16px; }
+  #fuelbar { width: 150px; height: 10px; border: 1px solid #8fd3ff66; border-radius: 5px;
+             background: #0a1428; overflow: hidden; display: inline-block; vertical-align: middle; }
+  #fuelfill { height: 100%; width: 100%; background: linear-gradient(90deg, #37e0a0, #8fd3ff); }
+  #gate { margin-left: auto; font-size: 14px; color: #9aa7c7; }
+  #gate.on { color: #7dffb0; font-weight: 700; }
+  #log { top: 64px; right: 14px; width: 300px; background: #060a18d9; border: 1px solid #2a3a5f;
+         border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+  #log h2 { margin: 0 0 6px 0; font-size: 12px; letter-spacing: 2px; color: #ffd479; }
+  #log ul { margin: 0; padding: 0; list-style: none; }
+  #log li { margin-bottom: 5px; color: #cfe0ff; }
+  #log li .t { color: #7d8db1; margin-right: 6px; }
+  #hints { bottom: 12px; left: 16px; font-size: 13px; color: #9fb4dd; }
+  #overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+             justify-content: center; text-align: center; z-index: 10; color: #eaf2ff;
+             background: #04060f88; font-family: "Segoe UI", system-ui, sans-serif; }
+  #overlay h1 { font-size: 44px; margin: 0 0 8px 0; letter-spacing: 6px; color: #ffd479;
+                text-shadow: 0 0 24px #ff9d00aa; }
+  #overlay p { font-size: 16px; max-width: 560px; line-height: 1.6; margin: 6px 0; }
+  #overlay .goal { color: #8fd3ff; font-weight: 600; }
+  #overlay .key { color: #7dffb0; font-weight: 700; }
+  #overlay.hidden { display: none; }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div class="hud" id="topbar">
+  <span class="title">FARLIGHT SALVAGE</span>
+  <span class="stat">FUEL <span id="fuelbar"><span id="fuelfill"></span></span> <b id="fuel">100</b></span>
+  <span class="stat">SALVAGE <b id="salvage">0</b> / 60</span>
+  <span class="stat">SURVEY <b id="survey">0</b> / 3 planets</span>
+  <span id="gate">FARLIGHT GATE: LOCKED</span>
+</div>
+<div class="hud" id="log">
+  <h2>DISCOVERY LOG</h2>
+  <ul id="loglist"></ul>
+</div>
+<div class="hud" id="hints">WASD / arrows — thrust &nbsp;·&nbsp; SPACE — scan planet &nbsp;·&nbsp; E — harvest asteroid &nbsp;·&nbsp; dock at Halcyon to refuel &nbsp;·&nbsp; R — restart</div>
+<div id="overlay">
+  <h1>FARLIGHT SALVAGE</h1>
+  <p>You are the salvage pilot of the <b>SS Kestrel</b>, alone in the Farlight sector.
+     Scan its planets, harvest its asteroids, and charge the jump drive.</p>
+  <p class="goal">GOAL — collect 60 salvage, survey 3 planets, then fly through the Farlight Gate.</p>
+  <p>Thrust with <span class="key">WASD / arrows</span>, scan with <span class="key">SPACE</span>,
+     harvest with <span class="key">E</span>. Dock at Waystation Halcyon to refuel.</p>
+  <p class="key">Press ENTER or click to launch</p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
